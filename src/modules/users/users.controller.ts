@@ -26,6 +26,19 @@ export const usersController = {
         email: user.email,
       });
 
+      // Generate refresh token as JWT
+      // const refreshToken = await reply.jwtSign({
+      //   userId: user.id,
+      //   type: 'refresh',
+      // }, { expiresIn: '30d' });
+      // reply.setCookie('refreshToken', refreshToken, {
+      //   httpOnly: true,
+      //   secure: process.env.NODE_ENV === 'production',
+      //   path: '/',
+      //   sameSite: 'strict',
+      //   maxAge: 30 * 24 * 60 * 60,
+      // });
+
       return await createdResponse(reply, { user, token }, 'Registration successful');
     } catch (error) {
       if (error instanceof Error) {
@@ -53,6 +66,19 @@ export const usersController = {
       userId: user.id,
       email: user.email,
     });
+
+    // Generate refresh token as JWT
+    // const refreshToken = await reply.jwtSign({
+    //   userId: user.id,
+    //   type: 'refresh',
+    // }, { expiresIn: '30d' });
+    // reply.setCookie('refreshToken', refreshToken, {
+    //   httpOnly: true,
+    //   secure: process.env.NODE_ENV === 'production',
+    //   path: '/',
+    //   sameSite: 'strict',
+    //   maxAge: 30 * 24 * 60 * 60,
+    // });
 
     return successResponse(reply, { user, token }, 'Login successful');
   },
